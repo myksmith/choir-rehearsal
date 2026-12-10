@@ -1,0 +1,12 @@
+# Choir rehearsal app in Docker:   docker compose up -d --build   then open http://localhost:8137
+# Your scores live in ./music on this computer; add or remove files there, no rebuild needed.
+services:
+  choir:
+    build: .
+    image: choir-rehearsal:local
+    container_name: choir
+    ports:
+      - "8137:8137"
+    volumes:
+      - ./music:/app/music:ro
+    restart: unless-stopped

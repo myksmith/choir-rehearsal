@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Choir Rehearsal</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a href="#/" id="homeLink" class="brand">Choir Rehearsal</a>
+    <span id="songTitle" class="song-title"></span>
+  </header>
+
+  <!-- Playlist -->
+  <main id="listView" class="list-view" hidden>
+    <h1>Songs</h1>
+    <p class="hint">Pick a song. Your part is remembered for each song on this device.</p>
+    <ul id="songList" class="song-list"></ul>
+    <p id="countNote" class="count-note muted" hidden><span id="countText"></span> <button id="countToggle" class="linkish"></button></p>
+  </main>
+
+  <!-- Player -->
+  <main id="playerView" class="player-view" hidden>
+    <section class="controls" id="controls">
+      <div class="row transport">
+        <button id="playBtn" class="big" title="Play / pause (space)">Play</button>
+        <button id="stopBtn" title="Stop and go back to the start">Stop</button>
+        <span class="bar-readout">Bar <b id="barNow">-</b> <span class="muted">of <span id="barTotal">-</span></span></span>
+        <button id="toggleControls" class="toggle-controls" aria-controls="moreControls" aria-expanded="true">
+          <span class="toggle-label"><span class="tl-verb">Hide</span> controls</span><span class="chev" aria-hidden="true"></span>
+        </button>
+      </div>
+
+      <div class="more" id="moreControls">
+      <div class="more-inner">
+      <div class="more-scroll">
+      <div class="row settings">
+        <label class="tempo">Tempo
+          <input id="tempo" type="range" min="0.4" max="1.5" step="0.05" value="1">
+          <span id="tempoLabel">100%</span>
+        </label>
+        <span class="metro">
+          <button id="metroBtn" title="Metronome on / off" aria-pressed="false">Metronome</button>
+          <input id="metroVol" type="range" min="0" max="1" step="0.05" value="0.6" title="Metronome volume" aria-label="Metronome volume">
+          <span id="metroInfo" class="muted metro-info"></span>
+        </span>
+        <label>Sound
+          <select id="instrument">
+            <option value="0000_FluidR3_GM_sf2_file">Piano</option>
+            <option value="0190_FluidR3_GM_sf2_file">Organ</option>
+            <option value="0520_FluidR3_GM_sf2_file">Choir "aah"</option>
+            <option value="0530_FluidR3_GM_sf2_file">Voice "ooh"</option>
+            <option value="0730_FluidR3_GM_sf2_file">Flute</option>
+            <option value="0710_FluidR3_GM_sf2_file">Clarinet</option>
+          </select>
+        </label>
+        <span id="status" class="muted"></span>
+      </div>
+
+      <div class="row mypart">
+        <label class="part-pick">My part
+          <select id="partSelect"></select>
+        </label>
+        <span id="partNote" class="muted"></span>
+        <div class="modes" id="modes">
+          <button data-mode="louder">Mine louder</button>
+          <button data-mode="without">Without me</button>
+          <button data-mode="only">Mine only</button>
+          <button data-mode="split">Me left / others right</button>
+        </div>
+      </div>
+
+      <div class="mixer" id="mixer"></div>
+      </div>
+      </div>
+      </div>
+    </section>
+
+    <section class="score-wrap" id="scoreWrap">
+      <div id="score"></div>
+      <div id="overlay" class="overlay">
+        <div id="cursor" class="cursor" hidden></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="vendor/jszip.min.js"></script>
+  <script src="vendor/opensheetmusicdisplay.min.js"></script>
+  <script src="vendor/WebAudioFontPlayer.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
